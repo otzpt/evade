@@ -5,8 +5,8 @@
 
 #include "timer.h"
 
-#define MAX_OBJECT 30
-#define MAX_X 50
+#define MAX_OBJECT 40
+#define MAX_X 80
 #define MAX_Y 20
 
 /*
@@ -20,7 +20,7 @@
     Have a good day!!
 */
 
-void setup()
+void setup(void)
 {
     curs_set(0);
     raw();
@@ -56,9 +56,26 @@ void borders(void)
     }
 }
 
+// TODO: remove that pointer to save some memory, this should need to redo a bit of the hud
+float best_score(float *points)
+{
+    static float last_points = 0;
+    static float Bpoints = 0;
+
+    if (*points > last_points) {
+        Bpoints = *points;
+        last_points = *points;
+        return Bpoints;
+    } else {
+        Bpoints = last_points;
+        return Bpoints;
+    }
+}
+
 void hud(long time_passed, long *last_passed, int tries, float *points, float *multiplier)
 {
     static int x = 1; // this is the starting x position were points are going to be written
+    static int y = -1;
 
     if (time_passed != *last_passed) {
         *last_passed = time_passed;
@@ -72,6 +89,9 @@ void hud(long time_passed, long *last_passed, int tries, float *points, float *m
     
     mvprintw(MAX_Y + 2, x + 1, "Points: %.2f", *points);
     mvprintw(MAX_Y + 2, MAX_X - 10, "Tries: %d", tries);
+    mvprintw(y + 4, MAX_X - 15, "Best score: %.2f", best_score(points));
+    // controls hud
+    mvprintw(y + 4, x + 1, "controls: wasd to move   r reset   q quit");
 }
 
 bool colision(int *obs_x, int *obs_y, int x, int y)
@@ -117,7 +137,7 @@ int main(void) {
     timer_init(&spawn, 1000);
 
     for (int i = 0; i < MAX_OBJECT; i++) {
-        obs_x[i] = 2 + rand() % 49;
+        obs_x[i] = 2 + rand() % (MAX_X - 1);
         obs_y[i] = -1;
     }
 
@@ -144,6 +164,31 @@ int main(void) {
         if (pressed_key == 'q') {
             break;
         }
+
+        // midgame reset
+        // TODO: move to a function or a header file for readebility
+        if (pressed_key == 'r') {
+            x = 10;
+            y = 20;
+
+            active = 0;
+            points = 0.0;
+            multiplier = 1.0;
+            tries++;
+
+            // reset timers n shit
+            timer_init(&fall, 200);
+            timer_init(&spawn, 1000);
+            start = time(NULL);
+            last_passed = 0;
+
+            for(int i = 0; i < MAX_OBJECT; i++) { 
+                obs_x[i] = 0; 
+                obs_y[i] = -1;  
+            } 
+            erase();
+            continue;
+        }
         
         if (!dead) {
             erase();
@@ -157,28 +202,6 @@ int main(void) {
             erase();
             mvaddstr(MAX_Y/2, MAX_X/2, "you lost");
             mvaddstr((MAX_Y/2)+1, MAX_X/2, "press q to quit or r to restart");
-            if (pressed_key == 'r') {
-                x = 10;
-                y = 20;
-
-                active = 0;
-                points = 0.0;
-                multiplier = 1.0;
-                tries++;
-
-                // reset timers n shit
-                timer_init(&fall, 200);
-                timer_init(&spawn, 1000);
-                start = time(NULL);
-                last_passed = 0;
-
-                for(int i = 0; i < MAX_OBJECT; i++) { 
-                    obs_x[i] = 0; 
-                    obs_y[i] = -1;  
-                } 
-                erase();
-                continue;
-            }
             refresh();
         }
     }    
