@@ -27,7 +27,7 @@ void setup(void)
     noecho();
     keypad(stdscr, TRUE);
     //nodelay(); <- this makes cpu go vromm cause then loop runs at max speed
-    timeout(25); // use ths instead of nodelay or 
+    timeout(25); // use ths instead of nodelay or
 }
 
 void mov(int *y, int *x, int pressed_key)
@@ -57,14 +57,14 @@ void borders(void)
 }
 
 // TODO: remove that pointer to save some memory, this should need to redo a bit of the hud
-float best_score(float *points)
+float best_score(float points)
 {
     static float last_points = 0;
     static float Bpoints = 0;
 
-    if (*points > last_points) {
-        Bpoints = *points;
-        last_points = *points;
+    if (points > last_points) {
+        Bpoints = points;
+        last_points = points;
         return Bpoints;
     } else {
         Bpoints = last_points;
@@ -86,10 +86,10 @@ void hud(long time_passed, long *last_passed, int tries, float *points, float *m
             *points += (2.0 * *multiplier);
         }
     }
-    
+
     mvprintw(MAX_Y + 2, x + 1, "Points: %.2f", *points);
     mvprintw(MAX_Y + 2, MAX_X - 10, "Tries: %d", tries);
-    mvprintw(y + 4, MAX_X - 15, "Best score: %.2f", best_score(points));
+    mvprintw(y + 4, MAX_X - 15, "Best score: %.2f", best_score(*points));
     // controls hud
     mvprintw(y + 4, x + 1, "controls: wasd to move   r reset   q quit");
 }
@@ -126,6 +126,29 @@ void obstacle(int *obs_x, int *obs_y, int *active, Timer *fall, Timer *spawn)
     }
 }
 
+void reset(int *x, int *y, int *active, float *points, float *multiplier, int *tries, Timer *fall, Timer *spawn, time_t *start, long *last_passed, int *obs_x, int *obs_y)
+{
+    *x = 10;
+    *y = 20;
+
+    *active = 0;
+    *points = 0.0;
+    *multiplier = 1.0;
+    (*tries)++;
+
+    // reset timers n shit
+    timer_init(fall, 200);
+    timer_init(spawn, 1000);
+    *start = time(NULL);
+    *last_passed = 0;
+
+    for(int i = 0; i < MAX_OBJECT; i++) {
+        obs_x[i] = 0;
+        obs_y[i] = -1;
+    }
+    erase();
+}
+
 int main(void) {
     srand(time(NULL));
 
@@ -156,8 +179,8 @@ int main(void) {
 
     while(1) {
         bool dead = colision(obs_x, obs_y, x, y);
-        int pressed_key = getch();        
-        
+        int pressed_key = getch();
+
         // time counting stuf
         passed = time(NULL) - start;
 
@@ -166,30 +189,11 @@ int main(void) {
         }
 
         // midgame reset
-        // TODO: move to a function or a header file for readebility
         if (pressed_key == 'r') {
-            x = 10;
-            y = 20;
-
-            active = 0;
-            points = 0.0;
-            multiplier = 1.0;
-            tries++;
-
-            // reset timers n shit
-            timer_init(&fall, 200);
-            timer_init(&spawn, 1000);
-            start = time(NULL);
-            last_passed = 0;
-
-            for(int i = 0; i < MAX_OBJECT; i++) { 
-                obs_x[i] = 0; 
-                obs_y[i] = -1;  
-            } 
-            erase();
+            reset(&x, &y, &active, &points, &multiplier, &tries, &fall, &spawn, &start, &last_passed, obs_x, obs_y);
             continue;
         }
-        
+
         if (!dead) {
             erase();
             borders();
@@ -204,7 +208,7 @@ int main(void) {
             mvaddstr((MAX_Y/2)+1, MAX_X/2, "press q to quit or r to restart");
             refresh();
         }
-    }    
+    }
     endwin();
     return 0;
 }
