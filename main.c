@@ -56,7 +56,6 @@ void borders(void)
     }
 }
 
-// TODO: remove that pointer to save some memory, this should need to redo a bit of the hud
 float best_score(float points)
 {
     static float last_points = 0;
