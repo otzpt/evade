@@ -9,7 +9,15 @@ Decided to port this over to phantom (hackclub YSWS) so i can have more fun and 
 - **super lightweight**: it is super lightweight, as it is literally a **'@'** dodging randomly generated **'#'** descending the screen
 - **death screen**: yea it is literally what you would expect from a death screen
 - **points system with multiplier**: counts points add 0.25x to multiplier every 20 sec, receive 2 points every second you survive
-- **maybe in the future**: lives, reset during gameplay, better ascii, i can't do much im in internship.
+- **best score tracking**: keeps the highest score across runs in the same session
+- **reset during gameplay**: press r to reset the board, points and multiplier, the try counter goes up
+- **maybe in the future**: lives, better ascii, i can't do much im in internship.
+
+## Controls
+
+- **wasd**: move the '@'
+- **r**: reset
+- **q**: quit
 
 ## Notice
 
