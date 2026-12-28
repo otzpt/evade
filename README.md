@@ -8,35 +8,38 @@ Decided to port this over to phantom (hackclub YSWS) so i can have more fun and 
 - **tick based timer**: well it has its own timer in a header file
 - **super lightweight**: it is super lightweight, as it is literally a **'@'** dodging randomly generated **'#'** descending the screen
 - **death screen**: yea it is literally what you would expect from a death screen
-- **points system with multiplier**: counts points add 0.25x to multiplier every 20sec, receive 2 points every second you survive
-- **maybe in the future**: lives, reset during gameplay, better ascii, i cant do much im in internship.
+- **points system with multiplier**: counts points add 0.25x to multiplier every 20 sec, receive 2 points every second you survive
+- **maybe in the future**: lives, reset during gameplay, better ascii, i can't do much im in internship.
 
 ## Notice
 
 This one is small. The big ahh commit, i **think** the **2nd one**, has a commit message that was outsourced to an LLM (the commit message was outsourced not the code, the code is all mine), and it contains work done before the existence of this GH repo.
 
-Big stuff, **Code might not compile, or game might have bugs at current state, as some commits + push might come with uncompleted code, or bugs that i didnt have time to fix or check**
+Big stuff, **Code might not compile, or game might have bugs at current state, as some commits + push might come with uncompleted code, or bugs that i didn't have time to fix or check**
 
 ## Dependencies
 
 - **ncurses**: for TUI, i dont use raw ascii
-- **LINUX/BSD/MACOS**: for posix api, for now linux, bsd and macos only, windows support might come in the future (but idk working with _WIN32 is hell compared to posix)
-- **NOT TESTED ON BSD AND MACOS**: this **was not** tested on both macos and bsd, but there is no reason it shouldn't work
-- **MACOS**: needs to be 10.12 or newer
-- **BSD**: should work in freeBSD and OpenBSD, NETBSD is the one im most doubtfull abt, it uses its own curses and ncurses.h only appears if you install it through pkgsrc
+- **Linux/BSD/macOS**: for posix api
+- **gcc**: 4.x (needs -std=c99) or newer, verify your version with gcc --version
+
+## Limitations
+
+- for now linux, bsd and macos only, windows support might come in the future (but idk working with _WIN32 is hell compared to posix)
+- **NOT TESTED ON BSD AND macOS**: this **was not** tested on both macOS and BSD, but there is no reason it shouldn't work
+- **macOS**: needs to be 10.12 or newer
+- **BSD**: should work in FreeBSD and OpenBSD, NetBSD is the one im most doubtful abt, it uses its own curses and ncurses.h only appears if you install it through pkgsrc
 
 ## How to run
 
-The game is not done **yet** so i dont see why you would be willing to run this.
-
 ```bash
-git clone https://github.com/otzpt/evade && cd evade
+git clone https://github.com/otzpt/evade
 ```
 
 then you compile it (**WARNING**: **needs gcc 5 (works on gcc 4.x but needs -std=c99) or newer verify your version with gcc --version**)
 
 ```bash
-gcc -Wall -Wextra main.c timer.c -O2 -o evade -lncurses
+cd evade && gcc -std=c99 -Wall -Wextra main.c timer.c -O2 -o evade -lncurses
 ```
 
 and now finally you run it

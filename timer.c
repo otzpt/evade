@@ -10,7 +10,7 @@ static long now_ms(void)
     return ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
 }
 
-void timer_init(Timer *t, long interval_ms) 
+void timer_init(Timer *t, long interval_ms)
 {
     t->interval_ms = interval_ms;
     t->last_ms = now_ms();
