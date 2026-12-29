@@ -8,9 +8,9 @@ Decided to port this over to Phantom (Hackclub YSWS) so I can have more fun and 
 - **tick based timer**: well it has its own timer in a header file
 - **super lightweight**: it is super lightweight, as it is literally a **'@'** dodging randomly generated **'#'** descending the screen
 - **death screen**: yea it is literally what you would expect from a death screen
-- **points system with multiplier**: counts points add 0.25x to multiplier every 20 sec, receive 1 point every second you survive
-- **best score tracking**: keeps the highest score across runs in the same session
-- **reset during gameplay**: press r to reset the board, points and multiplier, the try counter goes up
+- **points system with multiplier**: counts points add 0.25x to multiplier every 20 sec, receive 2 points every second you survive
+- **best score tracking**: keeps the highest score across runs in the same session (no persistence for now)
+- **reset during gameplay**: press r to reset the board, points and multiplier, the try counter goes up (also no persistence)
 - **maybe in the future**: lives, better ascii, i can't do much im in internship.
 
 ## Controls
@@ -55,4 +55,4 @@ and now finally you run it
 ./evade
 ```
 
-**THIS TUTORIAL IS POSIX ONLY AND YOU NEED GCC 4.x(bare minimum using -std=c99) OR NEWER INSTALLED AND C99+ (SHOULD DEFAULT WITH GCC 5 AND NEWER)**
+**THIS TUTORIAL IS POSIX ONLY**
