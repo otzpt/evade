@@ -4,6 +4,7 @@
 #include <stdbool.h>
 
 #include "timer.h"
+#include "score.h"
 
 #define MAX_OBJECT 40
 #define MAX_X 80
@@ -56,22 +57,17 @@ void borders(void)
     }
 }
 
-float best_score(float points)
+float best_score(float points, float *Bpoints)
 {
-    static float last_points = 0;
-    static float Bpoints = 0;
-
-    if (points > last_points) {
-        Bpoints = points;
-        last_points = points;
-        return Bpoints;
+    if (points > *Bpoints) {
+        *Bpoints = points;
+        return *Bpoints;
     } else {
-        Bpoints = last_points;
-        return Bpoints;
+        return *Bpoints;
     }
 }
 
-void hud(long time_passed, long *last_passed, int tries, float *points, float *multiplier)
+void hud(long time_passed, long *last_passed, int tries, float *points, float *multiplier, float *bestP)
 {
     static int x = 1; // this is the starting x position were points are going to be written
     static int y = -1;
@@ -88,7 +84,7 @@ void hud(long time_passed, long *last_passed, int tries, float *points, float *m
 
     mvprintw(MAX_Y + 2, x + 1, "Points: %.2f", *points);
     mvprintw(MAX_Y + 2, MAX_X - 10, "Tries: %d", tries);
-    mvprintw(y + 4, MAX_X - 15, "Best score: %.2f", best_score(*points));
+    mvprintw(y + 4, MAX_X - 15, "Best score: %.2f", best_score(*points, bestP));
     // controls hud
     mvprintw(y + 4, x + 1, "controls: wasd to move   r reset   q quit");
 }
@@ -145,6 +141,7 @@ void reset(int *x, int *y, int *active, float *points, float *multiplier, int *t
         obs_x[i] = 0;
         obs_y[i] = -1;
     }
+
     erase();
 }
 
@@ -168,10 +165,12 @@ int main(void) {
     int tries = 1;
     float points = 0.0;
     float multiplier = 1.0;
+    float bestP = load_score();
 
     time_t start = time(NULL);
     long passed = 0;
     long last_passed = 0;
+    bool saved = false;
 
     initscr();
     setup();
@@ -190,18 +189,24 @@ int main(void) {
         // midgame reset
         if (pressed_key == 'r') {
             reset(&x, &y, &active, &points, &multiplier, &tries, &fall, &spawn, &start, &last_passed, obs_x, obs_y);
+            saved = false;
             continue;
         }
 
         if (!dead) {
             erase();
             borders();
-            hud(passed, &last_passed, tries, &points, &multiplier);
+            hud(passed, &last_passed, tries, &points, &multiplier, &bestP);
             mov(&y, &x, pressed_key);
             mvaddch(y, x, '@');
             obstacle(obs_x, obs_y, &active, &fall, &spawn);
             refresh();
         } else {
+            // save once on the first frame of death
+            if (!saved) {
+                save_best_score(bestP);
+                saved = true;
+            }
             erase();
             mvaddstr(MAX_Y/2, MAX_X/2, "you lost");
             mvaddstr((MAX_Y/2)+1, MAX_X/2, "press q to quit or r to restart");

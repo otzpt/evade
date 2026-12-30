@@ -9,7 +9,7 @@ Decided to port this over to Phantom (Hackclub YSWS) so I can have more fun and 
 - **super lightweight**: it is super lightweight, as it is literally a **'@'** dodging randomly generated **'#'** descending the screen
 - **death screen**: yea it is literally what you would expect from a death screen
 - **points system with multiplier**: counts points add 0.25x to multiplier every 20 sec, receive 2 points every second you survive
-- **best score tracking**: keeps the highest score across runs in the same session (no persistence for now)
+- **best score tracking**: keeps the highest score across runs, saved to score.txt
 - **reset during gameplay**: press r to reset the board, points and multiplier, the try counter goes up (also no persistence)
 - **maybe in the future**: lives, better ascii, i can't do much im in internship.
 
@@ -46,7 +46,7 @@ then you compile it
 
 
 ```bash
-cd evade && gcc -std=c99 -Wall -Wextra main.c timer.c -O2 -o evade -lncurses
+cd evade && gcc -std=c99 -Wall -Wextra main.c timer.c score.c -O2 -o evade -lncurses
 ```
 
 and now finally you run it

@@ -12,6 +12,7 @@ float load_score(void)
         fscanf(f, "%f", &score);
         fclose(f);
     }
+
     return score;
 }
 
